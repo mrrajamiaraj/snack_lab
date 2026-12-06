@@ -17,6 +17,17 @@ A clickable prototype of SnackLab, a Bangladeshi snack store, from the shop shel
 | `img/` | Product and hero photography, logo and mark (SVG) |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
+## Demo profile
+
+Open **Profile** in the header to try account features without an account:
+
+- **Personal details** — name, mobile and email; checkout uses them to start new addresses.
+- **Saved addresses** — add, edit, label (Home, Work, Other), set a default, remove. Checkout offers them as one-tap choices, and a new address can be saved from checkout.
+- **Demo cards** — test numbers only (4242 4242 4242 4242 or 5555 5555 5555 4444). Only the last four digits are kept. Pick a saved card at payment, or save a new one from checkout.
+- **Orders** — every order placed in this visit, with its receipt.
+
+Nothing is stored: no cookies, no localStorage, no server. Refreshing the page clears the cart, profile and orders.
+
 ## Behaviour worth knowing
 
 - Cart math: subtotal = Σ quantity × price, flat ৳60 delivery, total = subtotal + delivery. Quantities cap at 99.
