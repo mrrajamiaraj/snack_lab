@@ -17,6 +17,16 @@ A clickable prototype of SnackLab, a Bangladeshi snack store, from the shop shel
 | `img/` | Product and hero photography, logo and mark (SVG) |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
+## Site sections
+
+The top bar links every section; on phones it opens as a slide-out menu.
+
+- **Home** — hero, shop-by-category tiles, the four snacks, a subscribe-and-save panel and delivery/payment notes.
+- **Shop** (dropdown: All snacks, Nuts & seeds, Granola, Dried fruit, Bars) — the full catalogue with category filters and price sorting. Each category has its own link, e.g. `#shop-granola`.
+- **Subscription** — build a box, choose every week / 2 weeks / month, pick a first delivery date, address and payment, and see the per-delivery price (10% subscriber saving is sample pricing). Started subscriptions can be skipped, paused, resumed or cancelled from Profile.
+- **About** — brand story, what's in each pouch and what SnackLab cares about (sample copy).
+- **Contact** — a validated message form with topics, sample contact details and quick answers. Nothing is sent.
+
 ## Demo profile
 
 Open **Profile** in the header to try account features without an account:
@@ -24,16 +34,17 @@ Open **Profile** in the header to try account features without an account:
 - **Personal details** — name, mobile and email; checkout uses them to start new addresses.
 - **Saved addresses** — add, edit, label (Home, Work, Other), set a default, remove. Checkout offers them as one-tap choices, and a new address can be saved from checkout.
 - **Demo cards** — test numbers only (4242 4242 4242 4242 or 5555 5555 5555 4444). Only the last four digits are kept. Pick a saved card at payment, or save a new one from checkout.
+- **Subscriptions** — boxes started on the Subscription page: skip the next delivery, pause, resume or cancel.
 - **Orders** — every order placed in this visit, with its receipt.
 
-Nothing is stored: no cookies, no localStorage, no server. Refreshing the page clears the cart, profile and orders.
+Nothing is stored: no cookies, no localStorage, no server. Refreshing the page clears the cart, profile, subscriptions, orders and messages.
 
 ## Behaviour worth knowing
 
 - Cart math: subtotal = Σ quantity × price, flat ৳60 delivery, total = subtotal + delivery. Quantities cap at 99.
 - Address fields validate on blur once filled and all together on Continue; the error summary lists what needs attention.
 - The cart clears only when an order is placed.
-- Pages are addressable by hash: `#home`, `#address`, `#payment`, `#review`, `#confirmation`.
+- Pages are addressable by hash: `#home`, `#shop`, `#shop-nuts`, `#subscription`, `#about`, `#contact`, `#profile`, `#address`, `#payment`, `#review`, `#confirmation`.
 
 ## Demo only
 
