@@ -21,7 +21,7 @@ A clickable prototype of SnackLab, a Bangladeshi snack store, from the shop shel
 
 The top bar links every section; on phones it opens as a slide-out menu.
 
-- **Home** — hero, shop-by-category tiles, the four snacks, a subscribe-and-save panel and delivery/payment notes.
+- **Home** — hero, a Honey Nuts feature (new in the shop), shop-by-category tiles, the other four snacks, a subscribe-and-save panel and delivery/payment notes.
 - **Shop** (dropdown: All snacks, Nuts & seeds, Granola, Dried fruit, Bars) — the full catalogue with category filters and price sorting. Each category has its own link, e.g. `#shop-granola`.
 - **Subscription** — build a box, choose every week / 2 weeks / month, pick a first delivery date, address and payment, and see the per-delivery price (10% subscriber saving is sample pricing). Started subscriptions can be skipped, paused, resumed or cancelled from Profile.
 - **About** — brand story, what's in each pouch and what SnackLab cares about (sample copy).

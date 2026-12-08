@@ -405,6 +405,15 @@ details.order .obody .lines,details.order .obody .total{margin:0}
  .ct{padding:16px 16px 40px}
  .foot .fgrid{grid-template-columns:1fr 1fr;gap:16px}.fbrand{grid-column:1/-1}
 }
+.feat{padding:32px 0 0}
+.featcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--surface);border:1px solid var(--line-soft);border-radius:12px;overflow:hidden}
+.feat .fimg{aspect-ratio:4/3;background:var(--subtle)}.feat .fimg img{width:100%;height:100%;object-fit:cover;display:block}
+.feat .fcopy{padding:32px 40px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.feat .eyebrow{font-size:12px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber-ink);font-weight:600;margin:0}
+.feat h2{font-size:36px;line-height:42px;margin:0}.feat .muted{margin:0;max-width:40ch}
+.feat .fbuy{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:8px;max-width:360px}
+.feat .tr{display:flex;align-items:baseline;gap:8px}.feat .price{font-weight:700;font-size:22px;line-height:28px}.feat .pack{font-size:14px;color:var(--muted)}
+@media(max-width:640px){.feat{padding:16px 0 0}.featcard{grid-template-columns:1fr}.feat .fcopy{padding:16px;gap:8px}.feat h2{font-size:26px;line-height:32px}.feat .fbuy{max-width:none}}
 </style>
 <div class="ov" id="ov" aria-hidden="true"></div>
 <div id="toastHost" aria-live="polite"></div>
@@ -441,6 +450,7 @@ const I={
 };
 const ic=(k,cls="",sz)=>`<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true"${sz?` style="width:${sz}px;height:${sz}px"`:""}>${I[k]}</svg>`;
 const P=[
+ {id:"honey",name:"Honey Nuts",pack:"200 g",price:280,cat:"nuts",img:"img/honey-nuts.jpg",alt:"A kraft SnackLab Honey Nuts pouch with honey-roasted almonds and cashews in front"},
  {id:"nuts",name:"Mixed Nuts",pack:"200 g",price:250,cat:"nuts",img:"img/mixed-nuts.jpg",alt:"Almonds, some split open, with cashews and walnut halves"},
  {id:"granola",name:"Honey Granola",pack:"250 g",price:220,cat:"granola",img:"img/honey-granola.jpg",alt:"Honey oat granola clusters with almond slivers"},
  {id:"cran",name:"Dried Cranberries",pack:"100 g",price:200,cat:"fruit",img:"img/dried-cranberries.jpg",alt:"Dried cranberries in a shallow ceramic dish"},
@@ -448,7 +458,7 @@ const P=[
 const CATS=[["all","All snacks"],["nuts","Nuts & seeds"],["granola","Granola"],["fruit","Dried fruit"],["bars","Bars"]];
 const DELIVERY=60;
 const CAT_IMG={nuts:"img/mixed-nuts.jpg",granola:"img/honey-granola.jpg",fruit:"img/dried-cranberries.jpg",bars:"img/nutri-bar.jpg"};
-const DESC={nuts:"Almonds, cashews and walnut halves.",granola:"Oat clusters baked with honey, with almond slivers.",cran:"Tangy dried cranberries.",bar:"Nuts, oats and pumpkin seeds in a chewy bar."};
+const DESC={honey:"Almonds and cashews roasted with a honey glaze.",nuts:"Almonds, cashews and walnut halves.",granola:"Oat clusters baked with honey, with almond slivers.",cran:"Tangy dried cranberries.",bar:"Nuts, oats and pumpkin seeds in a chewy bar."};
 const FREQ={w1:"Every week",w2:"Every 2 weeks",m1:"Every month"};
 const SUB_SAVE=0.10;
 const CFIELDS=[["name","Your name","e.g. Nusrat Jahan","",""],["reach","Email or mobile","name@example.com or 01XXX-XXXXXX","So we know where to reply.",""],["msg","Message","How can we help?","Up to 500 characters","full"]];
@@ -518,9 +528,10 @@ function home(){
   <p class="lead">Mixed nuts, honey granola and dried fruit for your snack drawer.</p>
   <button class="btn primary" data-act="shop">Shop snacks</button></div>
   <div class="photo"><img src="img/hero.jpg" alt="An open kraft snack box of almonds and cashews, honey granola and dried cranberries, with a kraft pouch leaning against the lid and almonds on the table"></div></section>
+ ${feature(P[0])}
  <section class="cats" aria-labelledby="catT"><div class="wrap"><h2 id="catT" class="visually-hidden">Shop by category</h2><div class="catgrid">${CATS.slice(1).map(([k,l])=>`<a class="cat" href="#shop-${k}"><img src="${CAT_IMG[k]}" alt=""><span>${l}</span></a>`).join("")}</div></div></section>
- <section class="shop" id="shop" aria-labelledby="shopT"><div class="wrap"><div class="ttl"><h2 id="shopT">Shop snacks</h2><span class="small muted">${P.length} snacks</span><a class="more" href="#shop">See the full shop</a></div>
-  <div class="grid">${P.map(card).join("")}</div></div></section>
+ <section class="shop" id="shop" aria-labelledby="shopT"><div class="wrap"><div class="ttl"><h2 id="shopT">Shop snacks</h2><span class="small muted">${P.length} snacks in the shop</span><a class="more" href="#shop">See the full shop</a></div>
+  <div class="grid">${P.slice(1).map(card).join("")}</div></div></section>
  <section class="subband"><div class="wrap"><div class="subcard"><div><h2>Subscribe &amp; save</h2><p>Pick your snacks once and get them every week, fortnight or month, with 10% off every box.</p></div><a class="btn secondary" href="#subscription">Build a subscription box</a></div></div></section>
  ${trust()}${footer()}`;}
 const trust=()=>`<section class="trust" aria-label="Delivery and payment"><div class="wrap"><div class="tgrid">
@@ -539,6 +550,10 @@ const footer=()=>`<footer class="foot"><div class="wrap fgrid"><div class="fbran
  <nav aria-label="Account links"><h3>Account</h3><a href="#profile">Profile</a><button class="flink" data-act="cart">Cart</button><button class="flink" data-act="proto">Prototype flows</button></nav></div>
  <div class="wrap fbottom"><span>© 2026 SnackLab · Prices in Bangladeshi taka (৳)</span><span>Demo store — nothing is saved. Refreshing clears the cart, profile and orders.</span></div></footer>`;
 function stepper(id,q,label){ return `<div class="stepper" role="group" aria-label="Quantity of ${esc(label)}"><button data-act="dec" data-id="${id}" data-fid="dec-${id}" aria-label="${q===1?"Remove "+esc(label):"Decrease"}">${ic(q===1?"trash":"minus")}</button><span class="q" aria-live="polite">${q}</span><button data-act="inc" data-id="${id}" data-fid="inc-${id}" aria-label="Increase" ${q>=99?"disabled":""}>${ic("plus")}</button></div>`;}
+function feature(p){ const q=S.cart[p.id]||0;
+ return `<section class="feat" aria-labelledby="featT"><div class="wrap"><article class="featcard"><div class="fimg"><img src="${p.img}" alt="${esc(p.alt)}"></div>
+  <div class="fcopy"><p class="eyebrow">New in the shop</p><h2 id="featT">${p.name}</h2><p class="muted">${DESC[p.id]} Made for the break.</p>
+  <div class="fbuy"><div class="tr"><span class="price amt">${tk(p.price)}</span><span class="pack">${p.pack}</span></div><div class="slot">${q?stepper(p.id,q,p.name):`<button class="btn secondary" data-act="add" data-id="${p.id}" data-fid="add-${p.id}" aria-label="Add ${esc(p.name)}, ${p.pack}, to cart">${ic("plus")}Add</button>`}</div></div></div></article></div></section>`;}
 function card(p){ const q=S.cart[p.id]||0;
  return `<article class="card"><div class="img"><img src="${p.img}" alt="${esc(p.alt)}" loading="lazy"></div>
   <div class="body"><div class="tr"><h3>${p.name}</h3><span class="pack">${p.pack}</span></div>
@@ -546,7 +561,7 @@ function card(p){ const q=S.cart[p.id]||0;
 /* ---------- summary ---------- */
 function summary(){ const L=lines(), n=count();
  return `<aside class="summary ${S.summaryOpen?"open":""}" aria-label="Order summary"><button class="toggle" data-act="sumtoggle" aria-expanded="${S.summaryOpen}">${ic("bag")}<span><b>${S.summaryOpen?"Hide":"Show"} order summary</b><span class="xs muted">${n} item${n===1?"":"s"}</span></span><span class="amt">${tk(total())}</span>${ic(S.summaryOpen?"up":"down")}</button>
- <div class="sh"><h2>Order summary</h2><span class="xs muted">${n} items</span></div>
+ <div class="sh"><h2>Order summary</h2><span class="xs muted">${n} item${n===1?"":"s"}</span></div>
  <div class="body"><div class="items">${L.map(itemRow).join("")}</div>
  <div class="lines"><div class="line"><span>Subtotal</span><span class="amt">${tk(subtotal())}</span></div><div class="line"><span>Delivery</span><span class="amt">${tk(DELIVERY)}</span></div></div>
  <div class="total"><span>Total</span><span class="amt">${tk(total())}</span></div></div></aside>`;}
@@ -613,7 +628,7 @@ function review(){ const a=S.addr, card=S.method==="card";
    <div class="det">${ic("pin")}<div><b>${esc(a.name)} · ${esc(a.mobile)}</b><div class="muted">${esc(a.house)}, ${esc(a.area)}, ${esc(a.district)}</div>${a.note?`<div class="xs muted">Note: ${esc(a.note)}</div>`:""}</div></div></section>
   <section><div class="sh"><h3>2. Payment</h3><button class="btn tertiary m" data-act="editpay">${ic("pencil")}Edit<span class="visually-hidden"> payment</span></button></div>
    <div class="det">${ic(card?"card":"cash")}<div><b>${card?"Demo card •••• "+S.card.last4:"Cash on delivery"}</b><div class="xs muted">${card?"Test card · no real money moves":"Pay "+tk(total())+" when your order arrives."}</div></div></div></section>
-  <section><div class="sh"><h3>3. Basket · ${count()} items</h3><button class="btn tertiary m" data-act="editbasket">${ic("pencil")}Edit<span class="visually-hidden"> basket</span></button></div>
+  <section><div class="sh"><h3>3. Basket · ${count()} item${count()===1?"":"s"}</h3><button class="btn tertiary m" data-act="editbasket">${ic("pencil")}Edit<span class="visually-hidden"> basket</span></button></div>
    <div class="items">${lines().map(itemRow).join("")}</div></section>
  </div></div>
  <div class="panel orderbox" style="padding:24px"><h3 style="font-size:20px;font-weight:600">4. Order total</h3>
@@ -690,7 +705,7 @@ function subscription(){ const x=S.sub;
  const errs=S.subErr.length?`<div class="errsum" id="suberr" role="alert" tabindex="-1">${ic("alert")}<div><strong>Finish ${S.subErr.length} step${S.subErr.length>1?"s":""} to start</strong><div class="small muted">${S.subErr.join(" ")}</div></div></div>`:"";
  return head+`<div class="co sb"><div class="wrap"><div class="cols"><div class="sbmain">
  <section class="panel" aria-labelledby="sb1"><h2 id="sb1">1. Your box</h2><p class="small muted">Choose what comes in every delivery.</p>
-  <div class="srows">${P.map(p=>{const q=x.items[p.id]||0; return `<div class="srow"><img src="${p.img}" alt=""><div class="si"><div class="tr"><b>${p.name}</b><span class="pack">${p.pack}</span></div><div class="br"><span class="price amt">${tk(p.price)}</span><div class="slot">${q?subStepper(p.id,q,p.name):`<button class="btn secondary" data-act="sadd" data-id="${p.id}" data-fid="sadd-${p.id}" aria-label="Add ${esc(p.name)} to the box">${ic("plus")}Add</button>`}</div></div></div></div>`;}).join("")}</div></section>
+  <div class="srows">${P.map(p=>{const q=x.items[p.id]||0; return `<div class="srow"><img src="${p.img}" alt=""><div class="si"><div class="tr"><b>${p.name}</b><span class="pack">${p.pack}</span></div><span class="price amt">${tk(p.price)}</span></div><div class="slot">${q?subStepper(p.id,q,p.name):`<button class="btn secondary" data-act="sadd" data-id="${p.id}" data-fid="sadd-${p.id}" aria-label="Add ${esc(p.name)} to the box">${ic("plus")}Add</button>`}</div></div>`;}).join("")}</div></section>
  <section class="panel" aria-labelledby="sb2"><h2 id="sb2">2. How often</h2><fieldset class="saved tight row3"><legend class="visually-hidden">Delivery frequency</legend>${Object.entries(FREQ).map(([k,l])=>`<label class="opt-row ${x.freq===k?"sel":""}"><input type="radio" name="freq" value="${k}" ${x.freq===k?"checked":""}><span class="radio"></span><span class="ot"><b>${l}</b></span></label>`).join("")}</fieldset></section>
  <section class="panel" aria-labelledby="sb3"><h2 id="sb3">3. First delivery</h2><div class="chips wrapchips" role="group" aria-label="First delivery date">${nextDays(6).map(dd=>`<button class="chip" data-act="subdate" data-d="${dd}" aria-pressed="${x.date===dd}">${fmtDay(dd)}</button>`).join("")}</div></section>
  <section class="panel" aria-labelledby="sb4"><div class="sec-h"><h2 id="sb4">4. Deliver to</h2><button class="btn secondary m" data-act="addaddr">${ic("plus","",20)}Add address</button></div>
@@ -741,7 +756,7 @@ let lastTrigger=null;
 function cartPanel(){ const L=lines(); const fromReview=view==="review";
  if(!L.length) return `<div class="drawer" role="dialog" aria-modal="true" aria-labelledby="ovT"><div class="handle"></div><div class="ov-h"><h2 id="ovT">Your cart</h2><span class="small muted">0 items</span><span class="sp"></span><button class="iconbtn" data-act="close" aria-label="Close cart">${ic("x")}</button></div>
   <div class="empty"><div class="circ">${ic("bag")}</div><h3>Your cart is empty</h3><p>Add a snack and it will show up here, with the delivery fee and total.</p><button class="btn primary" data-act="browse">Browse snacks</button></div></div>`;
- return `<div class="drawer" role="dialog" aria-modal="true" aria-labelledby="ovT"><div class="handle"></div><div class="ov-h"><h2 id="ovT">Your cart</h2><span class="small muted">${count()} items</span><span class="sp"></span><button class="iconbtn" data-act="close" aria-label="Close cart">${ic("x")}</button></div>
+ return `<div class="drawer" role="dialog" aria-modal="true" aria-labelledby="ovT"><div class="handle"></div><div class="ov-h"><h2 id="ovT">Your cart</h2><span class="small muted">${count()} item${count()===1?"":"s"}</span><span class="sp"></span><button class="iconbtn" data-act="close" aria-label="Close cart">${ic("x")}</button></div>
  <div class="ov-b">${L.map(l=>`<div class="ci"><img src="${l.img}" alt=""><div class="d"><div class="r"><span class="nm">${l.name}</span><span class="amt">${tk(l.total)}</span></div><span class="xs muted">${l.pack} · ${tk(l.price)} each</span>
   <div class="r">${stepper(l.id,l.qty,l.name)}<button class="btn tertiary m" data-act="remove" data-id="${l.id}">${ic("trash")}Remove<span class="visually-hidden"> ${l.name}</span></button></div></div></div>`).join("")}</div>
  <div class="ov-f"><div class="lines" style="margin:0;border:0;padding:0"><div class="line"><span>Subtotal</span><span class="amt">${tk(subtotal())}</span></div><div class="line"><span>Delivery</span><span class="amt">${tk(DELIVERY)}</span></div></div>
