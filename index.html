@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SnackLab — Live prototype</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
@@ -32,7 +33,7 @@ button,input,textarea{font:inherit;color:inherit}
 <style>
 .hdr{position:sticky;top:0;z-index:20;background:var(--canvas);border-bottom:1px solid var(--line-soft)}
 .hdr .wrap{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.logo{display:block;height:36px}.logo img{height:100%;display:block}
+.logo{display:block;height:56px}.logo img{height:100%;display:block}
 .cartbtn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;font-weight:600;font-size:14px}
 .cartbtn .badge{min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--amber);font-size:13px;display:inline-grid;place-items:center;font-weight:600}
 .steps{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;color:var(--muted)}
@@ -44,12 +45,12 @@ button,input,textarea{font:inherit;color:inherit}
 .demo-label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink2)}
 .mhdr{display:none}
 @media(max-width:720px){
- .hdr .wrap{height:64px;padding:0 16px}.logo{height:30px}.cartbtn .lbl{display:none}
+ .hdr .wrap{height:64px;padding:0 16px}.logo{height:48px}.cartbtn .lbl{display:none}
  .hdr.checkout .wrap{display:none}
  .hdr.checkout .mhdr{display:flex;align-items:center;gap:4px;height:64px;padding:0 12px 0 4px}
  .mhdr .back{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;cursor:pointer;border-radius:22px}
  .mhdr .ttl{flex:1}.mhdr .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber-ink);font-weight:600}
- .mhdr h1{font-size:20px;line-height:26px}.mhdr img{height:28px}
+ .mhdr h1{font-size:20px;line-height:26px}.mhdr img{height:32px}
 }
 </style>
 <header class="hdr" id="hdr"></header>
@@ -325,7 +326,7 @@ details.order .obody .lines,details.order .obody .total{margin:0}
 .mnav a.subl{font-size:15px;font-weight:500;min-height:44px;padding-left:24px}
 /* home sections */
 .cats{padding:24px 0 0}
-.catgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.catgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .cat{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line-soft);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600}
 .cat:hover{border-color:var(--green);color:var(--green)}
 .cat img{width:64px;height:64px;border-radius:8px;object-fit:cover;flex:none}
@@ -340,7 +341,7 @@ details.order .obody .lines,details.order .obody .total{margin:0}
 /* footer */
 .foot{background:var(--warm)}
 .foot .fgrid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:24px;padding-bottom:24px}
-.fbrand img{height:30px;display:block}.fbrand p{margin-top:10px;color:var(--ink2);font-size:14px}
+.fbrand img{height:120px;display:block}.fbrand p{margin-top:10px;color:var(--ink2);font-size:14px}
 .foot nav{display:flex;flex-direction:column}
 .foot h3{font-family:var(--ui);font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px;letter-spacing:0}
 .foot nav a,.foot .flink{display:flex;align-items:center;min-height:36px;color:var(--ink2);text-decoration:none;font-size:14px;background:none;border:0;padding:0;cursor:pointer;text-align:left;font-family:var(--ui)}
@@ -414,6 +415,70 @@ details.order .obody .lines,details.order .obody .total{margin:0}
 .feat .fbuy{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:8px;max-width:360px}
 .feat .tr{display:flex;align-items:baseline;gap:8px}.feat .price{font-weight:700;font-size:22px;line-height:28px}.feat .pack{font-size:14px;color:var(--muted)}
 @media(max-width:640px){.feat{padding:16px 0 0}.featcard{grid-template-columns:1fr}.feat .fcopy{padding:16px;gap:8px}.feat h2{font-size:26px;line-height:32px}.feat .fbuy{max-width:none}}
+/* nutrition in your order (confirmation) */
+.nut{width:100%;text-align:left;display:flex;flex-direction:column;gap:12px}
+.nut h2{font-size:24px;line-height:30px}
+.nlist{display:flex;flex-direction:column;gap:12px}
+.nentry{background:var(--surface);border:1px solid var(--line-soft);border-radius:12px;padding:20px 24px;display:flex;flex-direction:column;gap:14px}
+.nhead{display:flex;gap:12px;align-items:center}.nhead img{width:48px;height:48px;border-radius:8px;object-fit:cover;flex:none}
+.nhead h3{font-family:var(--ui);font-size:18px;line-height:24px;font-weight:700;letter-spacing:0}
+.nhead .npack{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:var(--subtle);color:var(--ink2);font-size:13px;font-weight:600;margin-top:2px}
+.nhead .nqty{font-size:13px;color:var(--muted);margin-left:6px}
+.nper{display:flex;flex-direction:column;gap:8px;background:var(--green-soft);border-radius:10px;padding:12px 14px}
+.nper .nserv{font-size:13px;line-height:18px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.06em}
+.nnums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0}
+.nnums div{background:var(--surface);border-radius:8px;padding:8px 10px}
+.nnums dt{font-size:12px;line-height:16px;color:var(--muted)}.nnums dd{margin:2px 0 0;font-weight:700;font-size:18px;line-height:24px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nentry p{font-size:15px;line-height:22px;color:var(--ink2)}.nentry p b{color:var(--ink)}
+.nentry p.nallergen{font-size:14px;line-height:20px;color:var(--amber-ink)}
+.nsoon{background:var(--subtle);border-radius:10px;padding:12px 14px}
+.nentry p.nsrc{font-size:12px;line-height:17px;color:var(--muted);border-top:1px solid var(--line-soft);padding-top:12px}.nsrc a{color:var(--green);font-weight:600}
+.nnums .nshort{display:none}
+.nut .nfoot{font-size:12px;line-height:17px;color:var(--muted)}
+@media(max-width:720px){.nentry{padding:16px;gap:12px}.nper{padding:10px}.nnums{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.nnums div{padding:6px 8px}.nnums dd{font-size:16px;line-height:22px}.nnums .nlong{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.nnums .nshort{display:inline}}
+/* product page and photo gallery */
+.card .img{position:relative;display:block}
+.card .img .nph{position:absolute;right:8px;bottom:8px;display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:999px;background:rgba(255,253,248,.92);color:var(--ink2);font-size:12px;font-weight:600;box-shadow:0 1px 2px rgba(32,37,29,.12)}
+.card .img .nph .ico{width:14px;height:14px}
+.card h3 a{color:inherit;text-decoration:none}.card h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+.pd{padding:24px 0 56px}
+.crumbs{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);margin-bottom:20px;flex-wrap:wrap}.crumbs a{color:var(--green);font-weight:600;text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.pd .cols{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start}
+.gal{display:flex;flex-direction:column;gap:12px}
+.gal .stage{position:relative;border-radius:12px;overflow:hidden;background:var(--subtle)}
+.gal .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:1/1;outline-offset:-2px}
+.gal .track::-webkit-scrollbar{display:none}
+.gal .slide{flex:0 0 100%;scroll-snap-align:start;margin:0;position:relative}
+.gal .slide img{width:100%;height:100%;object-fit:cover;display:block}
+.gal .slide figcaption{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 96px);padding:4px 10px;border-radius:8px;background:rgba(255,253,248,.92);font-size:13px;line-height:18px;color:var(--ink2)}
+.gal .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:999px;border:0;background:rgba(255,253,248,.94);color:var(--green);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(32,37,29,.16)}
+.gal .nav:hover{background:#fff}.gal .nav[disabled]{opacity:.4;cursor:default}
+.gal .nav.prev{left:12px}.gal .nav.next{right:12px}.gal .nav .ico{width:22px;height:22px}
+.gal .nav.next .ico{transform:rotate(180deg)}
+.gal .ctr{position:absolute;right:12px;bottom:12px;padding:4px 10px;border-radius:999px;background:rgba(32,37,29,.72);color:#fff;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.gal .thumbs{display:flex;gap:10px;overflow-x:auto;padding:2px}
+.gal .thumbs button{flex:none;width:80px;height:80px;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:var(--subtle);cursor:pointer;opacity:.72}
+.gal .thumbs button:hover{opacity:1}
+.gal .thumbs button[aria-current=true]{border-color:var(--green);opacity:1}
+.gal .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.pbuy{display:flex;flex-direction:column;gap:16px;position:sticky;top:96px}
+.pbuy h1{font-size:clamp(30px,3.4vw,40px);line-height:1.08;letter-spacing:-.02em}
+.pbuy .meta{display:flex;align-items:baseline;gap:12px}.pbuy .price{font-weight:700;font-size:28px;line-height:34px}.pbuy .pack{color:var(--muted)}
+.pbuy .desc{font-size:17px;line-height:26px;color:var(--ink2)}
+.pbuy .act{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.pbuy .act .stepper{height:48px}.pbuy .act .stepper button{height:46px}
+.pbuy .notes{list-style:none;margin:8px 0 0;padding:16px 0 0;border-top:1px solid var(--line-soft);display:flex;flex-direction:column;gap:10px;font-size:14px;color:var(--ink2)}
+.pbuy .notes li{display:flex;gap:10px;align-items:center}.pbuy .notes .ico{width:20px;height:20px;color:var(--green);flex:none}
+.more{border-top:1px solid var(--line-soft);padding:40px 0 56px}.more h2{font-size:24px;line-height:30px;margin-bottom:16px}
+.more .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.pd .cols{grid-template-columns:minmax(0,1fr);gap:24px}.pbuy{position:static}}
+@media(max-width:720px){
+ .pd{padding:12px 0 32px}.crumbs{margin-bottom:12px}
+ .gal .stage{border-radius:0;margin:0 -16px}
+ .gal .nav{display:none}
+ .gal .thumbs button{width:64px;height:64px}
+ .more .grid{grid-template-columns:1fr}
+ .card .img .nph{right:4px;bottom:4px;height:20px;padding:0 6px;font-size:11px}
+}
 </style>
 <div class="ov" id="ov" aria-hidden="true"></div>
 <div id="toastHost" aria-live="polite"></div>
@@ -445,6 +510,7 @@ const I={
  truck:'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62L18.3 9.38a1 1 0 0 0-.78-.38H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
  cc:'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
  menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+ photos:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>',
  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',
  shield:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="m9 12 2 2 4-4"/>'
 };
@@ -454,11 +520,45 @@ const P=[
  {id:"nuts",name:"Mixed Nuts",pack:"200 g",price:250,cat:"nuts",img:"img/mixed-nuts.jpg",alt:"Almonds, some split open, with cashews and walnut halves"},
  {id:"granola",name:"Honey Granola",pack:"250 g",price:220,cat:"granola",img:"img/honey-granola.jpg",alt:"Honey oat granola clusters with almond slivers"},
  {id:"cran",name:"Dried Cranberries",pack:"100 g",price:200,cat:"fruit",img:"img/dried-cranberries.jpg",alt:"Dried cranberries in a shallow ceramic dish"},
- {id:"bar",name:"Nutri Bar",pack:"4 bars",price:180,cat:"bars",img:"img/nutri-bar.jpg",alt:"A nut and seed bar snapped in two, showing the broken edge"}];
-const CATS=[["all","All snacks"],["nuts","Nuts & seeds"],["granola","Granola"],["fruit","Dried fruit"],["bars","Bars"]];
+ {id:"bar",name:"Nutri Bar",pack:"4 bars",price:180,cat:"bars",img:"img/nutri-bar.jpg",alt:"A nut and seed bar snapped in two, showing the broken edge"},
+ {id:"boxS",name:"Small Snack Box",pack:"150 g",price:199,cat:"boxes",img:"img/snack-box-small.jpg",alt:"A small SnackLab BD kraft box with a window showing nuts and dried fruit"},
+ {id:"boxM",name:"Medium Snack Box",pack:"250 g",price:299,cat:"boxes",img:"img/snack-box-medium.jpg",alt:"A medium SnackLab BD kraft box with a window showing nuts and dried fruit"},
+ {id:"boxL",name:"Large Snack Box",pack:"500 g",price:549,cat:"boxes",img:"img/snack-box-large.jpg",alt:"A large SnackLab BD kraft box with a window showing rows of nuts and dried fruit"}];
+/* Photos per product, first one is the main shot used on cards. Add more {src,alt,cap} entries to grow a gallery. */
+const POUCH={src:"img/pouch.jpg",alt:"A plain kraft stand-up pouch with a zip seal, standing in an open SnackLab box",cap:"Packed in a resealable kraft pouch"};
+const GALLERY={
+ nuts:[{src:"img/mixed-nuts.jpg",cap:"Almonds, cashews and walnuts"},{src:"img/mixed-nuts-close.jpg",alt:"Close-up of split almonds, cashews and walnut halves",cap:"Close-up"},{src:"img/mixed-nuts-box.jpg",alt:"Almonds and cashews filling one section of an open kraft snack box",cap:"In the SnackLab box"},POUCH],
+ granola:[{src:"img/honey-granola.jpg",cap:"Honey oat clusters"},{src:"img/honey-granola-close.jpg",alt:"Close-up of golden oat clusters and almond slivers",cap:"Close-up"},{src:"img/honey-granola-box.jpg",alt:"Granola clusters in the middle section of an open kraft snack box",cap:"In the SnackLab box"},POUCH],
+ cran:[{src:"img/dried-cranberries.jpg",cap:"In a ceramic dish"},{src:"img/dried-cranberries-close.jpg",alt:"Close-up of glossy dark-red dried cranberries",cap:"Close-up"},{src:"img/dried-cranberries-box.jpg",alt:"Dried cranberries filling one section of an open kraft snack box",cap:"In the SnackLab box"},POUCH],
+ bar:[{src:"img/nutri-bar.jpg",cap:"Snapped in two"},{src:"img/nutri-bar-top.jpg",alt:"Top of a nut and seed bar with a whole almond and pumpkin seeds",cap:"Almonds and pumpkin seeds on top"},{src:"img/nutri-bar-edge.jpg",alt:"The broken edge of a bar, showing oats, peanuts and seeds inside",cap:"The broken edge"}]};
+/* "Nutrition in your order" on the confirmation page. One entry per product id.
+   Sources, in order: the product's own label (give perServing values), else a named reliable reference food (give per100 values,
+   scaled here to one serving). SnackLab packs have no printed nutrition label yet, so Mixed Nuts and Dried Cranberries use
+   USDA FoodData Central reference foods, quoted exactly per 100 g. Serving sizes are US FDA reference amounts (21 CFR 101.12, Table 2:
+   nuts and seeds 30 g, dried fruit 40 g). Only verified values are listed; a product with none shows "coming soon".
+   Allergen notes come from the ingredients each product lists in this catalogue (DESC); confirm against the real pack label.
+   Not reviewed by a doctor: never label this text "Doctor's recommendation" unless one has approved it. */
+const NUTRITION={
+ nuts:{serving:30,per100:{protein:15.52,fibre:5.5,carbs:22.27,fat:56.17,kcal:615},
+  why:"Each serving has about 4.7 g of protein, which helps your body build and keep muscle.",
+  tip:"Nuts are high in fat and energy, so a 30 g handful is plenty: the whole 200 g pack is about 1,230 kcal.",
+  allergen:"Contains tree nuts: almonds, cashews and walnuts.",
+  src:{label:"USDA FoodData Central #170588, “Nuts, mixed nuts, oil roasted, without peanuts, without salt added”",url:"https://fdc.nal.usda.gov/food-details/170588/nutrients"}},
+ cran:{serving:40,per100:{protein:0.17,fibre:5.3,carbs:82.8,fat:1.09,kcal:308},
+  why:"Each serving adds about 2 g of fibre, which helps keep digestion regular.",
+  tip:"Dried cranberries are usually sweetened, with about 29 g of sugars per 40 g serving, so several servings add a lot of sugar.",
+  src:{label:"USDA FoodData Central #171723, “Cranberries, dried, sweetened”",url:"https://fdc.nal.usda.gov/food-details/171723/nutrients"}},
+ granola:{allergen:"Contains tree nuts: almonds."},
+ bar:{allergen:"Contains nuts."}};
+const NUTRIENTS=[["protein","Protein","g"],["fibre","Fibre","g"],["carbs","Carbohydrates","g","Carbs"],["fat","Fat","g"],["kcal","Energy","kcal"]];
+/* Per-serving amounts: label values as given, or per-100 g reference values scaled and rounded (1 decimal for grams, whole kcal). */
+function perServing(n){ if(n.perServing) return n.perServing; if(!n.per100) return {}; const o={};
+ for(const [k,,u] of NUTRIENTS){ const v=n.per100[k]; if(v==null) continue; const x=v*n.serving/100; o[k]=u==="kcal"?Math.round(x):Math.round(x*10+1e-9)/10; } return o; }
+P.forEach(p=>{ p.photos=(GALLERY[p.id]||[]).map(g=>({alt:p.alt,...g})); if(!p.photos.length) p.photos=[{src:p.img,alt:p.alt,cap:""}]; });
+const CATS=[["all","All snacks"],["nuts","Nuts & seeds"],["granola","Granola"],["fruit","Dried fruit"],["bars","Bars"],["boxes","Snack boxes"]];
 const DELIVERY=60;
-const CAT_IMG={nuts:"img/mixed-nuts.jpg",granola:"img/honey-granola.jpg",fruit:"img/dried-cranberries.jpg",bars:"img/nutri-bar.jpg"};
-const DESC={honey:"Almonds and cashews roasted with a honey glaze.",nuts:"Almonds, cashews and walnut halves.",granola:"Oat clusters baked with honey, with almond slivers.",cran:"Tangy dried cranberries.",bar:"Nuts, oats and pumpkin seeds in a chewy bar."};
+const CAT_IMG={nuts:"img/mixed-nuts.jpg",granola:"img/honey-granola.jpg",fruit:"img/dried-cranberries.jpg",bars:"img/nutri-bar.jpg",boxes:"img/snack-box-medium.jpg"};
+const DESC={honey:"Almonds and cashews roasted with a honey glaze.",nuts:"Almonds, cashews and walnut halves.",granola:"Oat clusters baked with honey, with almond slivers.",cran:"Tangy dried cranberries.",bar:"Nuts, oats and pumpkin seeds in a chewy bar.",boxS:"A mixed box of nuts and dried fruit.",boxM:"A mixed box of nuts and dried fruit.",boxL:"A mixed box of nuts and dried fruit."};
 const FREQ={w1:"Every week",w2:"Every 2 weeks",m1:"Every month"};
 const SUB_SAVE=0.10;
 const CFIELDS=[["name","Your name","e.g. Nusrat Jahan","",""],["reach","Email or mobile","name@example.com or 01XXX-XXXXXX","So we know where to reply.",""],["msg","Message","How can we help?","Up to 500 characters","full"]];
@@ -479,7 +579,7 @@ let uid=1; const nid=p=>p+(uid++);
 /* Everything below lives in memory only: no storage, no network. A refresh starts over. */
 let U; const resetProfile=()=>{U={details:{name:"",mobile:"",email:""},addresses:[],cards:[],orders:[],subs:[]};}; resetProfile();
 let S;
-const reset=()=>{S={cart:{},filter:"all",addr:blankAddr(),err:{},addrChoice:null,saveAddr:true,method:null,card:null,tempCard:null,cardDraft:{num:"",name:"",exp:"",cvc:""},cardErr:{},cardCtx:"checkout",saveCard:true,cardDefault:false,fromReview:false,order:null,summaryOpen:false,overlay:null,placing:false,
+const reset=()=>{S={cart:{},filter:"all",pid:null,gi:0,addr:blankAddr(),err:{},addrChoice:null,saveAddr:true,method:null,card:null,tempCard:null,cardDraft:{num:"",name:"",exp:"",cvc:""},cardErr:{},cardCtx:"checkout",saveCard:true,cardDefault:false,fromReview:false,order:null,summaryOpen:false,overlay:null,placing:false,
  detEdit:false,detDraft:null,detErr:{},addrDraft:blankAddr(),addrErr:{},addrEditId:null,addrLabel:"Home",addrDefault:false,
  sort:"featured",sub:{items:{},freq:"w2",date:null,addrId:null,pay:"cod"},subErr:[],subDone:null,contact:{name:"",reach:"",topic:"Order",msg:"",orderRef:""},contactErr:{},contactSent:null};};
 reset();
@@ -487,20 +587,22 @@ const lines=()=>P.filter(p=>S.cart[p.id]).map(p=>({...p,qty:S.cart[p.id],total:p
 const count=()=>Object.values(S.cart).reduce((a,b)=>a+b,0);
 const subtotal=()=>lines().reduce((a,l)=>a+l.total,0);
 const total=()=>subtotal()+(count()?DELIVERY:0);
-const VIEWS=["home","shop","subscription","about","contact","profile","address","payment","review","confirmation"];
+const VIEWS=["home","shop","product","subscription","about","contact","profile","address","payment","review","confirmation"];
 let view="home";
 function go(v){ if(location.hash!=="#"+v) location.hash=v; else route(); }
 function initAddress(){ if(S.addrChoice===null){ const d=U.addresses.find(a=>a.def)||U.addresses[0]; if(d){ S.addrChoice=d.id; S.addr=pick(d); } else S.addrChoice="new"; }
  if(S.addrChoice!=="new"&&!U.addresses.some(a=>a.id===S.addrChoice)){ S.addrChoice="new"; }
  if(S.addrChoice==="new"&&!S.addr.name&&!S.addr.mobile&&U.details.name){ S.addr.name=U.details.name; S.addr.mobile=U.details.mobile; } }
 function route(){ const raw=(location.hash||"#home").slice(1); let v=raw;
-  if(raw.startsWith("shop-")){ const c=raw.slice(5); if(CATS.some(x=>x[0]===c)){ S.filter=c; v="shop"; } else v="home"; } else if(raw==="shop") S.filter="all";
-  if(!VIEWS.includes(v)) v="home";
+  let keep=false; /* #shop-<cat> and #product-<id> keep their own hash */
+  if(raw.startsWith("shop-")){ const c=raw.slice(5); if(CATS.some(x=>x[0]===c)){ S.filter=c; v="shop"; keep=true; } else v="home"; } else if(raw==="shop") S.filter="all";
+  if(raw.startsWith("product-")){ const p=P.find(x=>x.id===raw.slice(8)); if(p){ if(S.pid!==p.id){ S.pid=p.id; S.gi=0; } v="product"; keep=true; } else v="shop"; }
+  if(!VIEWS.includes(v)||v==="product"&&!keep) v="home";
   if(["address","payment","review"].includes(v)&&!count()) v="home";
   if(v==="payment"&&!addrValid()) v="address";
   if(v==="review"&&(!addrValid()||!methodReady())) v=addrValid()?"payment":"address";
   if(v==="confirmation"&&!S.order) v="home";
-  if(!(v==="shop"&&raw.startsWith("shop-"))&&("#"+v)!==location.hash) history.replaceState(null,"","#"+v);
+  if(!keep&&("#"+v)!==location.hash) history.replaceState(null,"","#"+v);
   if(v==="contact"&&!S.contact.name&&U.details.name){ S.contact.name=U.details.name; S.contact.reach=U.details.email||U.details.mobile; }
   closeDD();
   if(v==="address") initAddress();
@@ -512,15 +614,15 @@ function header(){ const h=$("#hdr"); const co=["address","payment","review"].in
   const idx=["address","payment","review"].indexOf(view);
   const steps=["Address","Payment","Review"].map((s,i)=>`${i?`<span class="bar ${i<=idx?"on":""}"></span>`:""}<span class="st ${i<idx?"done":i===idx?"now":""}"><span class="dot">${i<idx?ic("check","",16):i+1}</span>${s}</span>`).join("");
   const n=count(), first=U.details.name?U.details.name.trim().split(" ")[0]:"";
-  const act=view==="home"?"home":view==="shop"?"shop":["subscription","about","contact"].includes(view)?view:"";
+  const act=view==="home"?"home":view==="shop"||view==="product"?"shop":["subscription","about","contact"].includes(view)?view:"";
   const nl=(id,l)=>`<a class="navlink ${act===id?"on":""}" href="#${id}" ${act===id?'aria-current="page"':""}>${l}</a>`;
-  h.innerHTML=`<div class="wrap">${co?"":`<button class="menubtn" data-act="menu" aria-label="Open menu">${ic("menu")}</button>`}<a class="logo" href="#home" aria-label="SnackLab home"><img src="img/logo.svg" alt="SnackLab"></a>
+  h.innerHTML=`<div class="wrap">${co?"":`<button class="menubtn" data-act="menu" aria-label="Open menu">${ic("menu")}</button>`}<a class="logo" href="#home" aria-label="SnackLab home"><img src="img/logo.png" alt="SnackLab BD"></a>
    ${co?`<div class="steps" aria-label="Checkout progress">${steps}</div><div class="demo-label">${ic("shield")}Demo checkout</div>`
    :`<nav class="mainnav" aria-label="Main">${nl("home","Home")}<div class="navdd"><button class="navlink ${act==="shop"?"on":""}" data-act="shopmenu" aria-expanded="false" aria-controls="shopMenu" ${act==="shop"?'aria-current="page"':""}>Shop${ic("down","",18)}</button>
-    <div class="ddmenu" id="shopMenu" hidden>${CATS.map(([k,l])=>`<a href="#${k==="all"?"shop":"shop-"+k}" data-act="ddpick" ${act==="shop"&&S.filter===k?'aria-current="true"':""}>${l}</a>`).join("")}</div></div>${nl("subscription","Subscription")}${nl("about","About")}${nl("contact","Contact")}</nav>
+    <div class="ddmenu" id="shopMenu" hidden>${CATS.map(([k,l])=>`<a href="#${k==="all"?"shop":"shop-"+k}" data-act="ddpick" ${view==="shop"&&S.filter===k?'aria-current="true"':""}>${l}</a>`).join("")}</div></div>${nl("subscription","Subscription")}${nl("about","About")}${nl("contact","Contact")}</nav>
    <div class="hbtns"><button class="cartbtn ${view==="profile"?"on":""}" data-act="toprofile" aria-label="Profile${first?", "+esc(first):""}" ${view==="profile"?'aria-current="page"':""}>${ic("user")}<span class="lbl">${first?esc(first):"Profile"}</span></button>
    <button class="cartbtn" data-act="cart" aria-label="Cart, ${n} item${n===1?"":"s"}">${ic("bag")}<span class="lbl">Cart</span>${n?`<span class="badge">${n}</span>`:""}</button></div>`}</div>
-   ${co?`<div class="mhdr"><button class="back" data-act="back" aria-label="Back">${ic("back")}</button><div class="ttl"><div class="eyebrow">${S.fromReview&&view!=="review"?"Review":"Step "+(idx+1)+" of 3"}</div><h1>${{address:S.fromReview?"Edit address":"Delivery address",payment:"Payment",review:"Review your order"}[view]}</h1></div><img src="img/mark.svg" alt=""></div>`:""}`;
+   ${co?`<div class="mhdr"><button class="back" data-act="back" aria-label="Back">${ic("back")}</button><div class="ttl"><div class="eyebrow">${S.fromReview&&view!=="review"?"Review":"Step "+(idx+1)+" of 3"}</div><h1>${{address:S.fromReview?"Edit address":"Delivery address",payment:"Payment",review:"Review your order"}[view]}</h1></div><img src="img/mark.png" alt=""></div>`:""}`;
 }
 /* ---------- home ---------- */
 function home(){
@@ -544,7 +646,7 @@ function shop(){ let vis=P.filter(p=>S.filter==="all"||p.cat===S.filter); if(S.s
  <section class="shop pg" id="shop"><div class="wrap"><div class="toolbar"><div class="chips" role="group" aria-label="Filter by category">${CATS.map(([k,l])=>`<button class="chip" data-act="filter" data-k="${k}" aria-pressed="${S.filter===k}">${S.filter===k?ic("check","",18):""}${l}</button>`).join("")}</div>
  <label class="sort"><span>Sort</span><select data-act="sort" aria-label="Sort snacks"><option value="featured" ${S.sort==="featured"?"selected":""}>Featured</option><option value="low" ${S.sort==="low"?"selected":""}>Price: low to high</option><option value="high" ${S.sort==="high"?"selected":""}>Price: high to low</option></select></label></div>
  <p class="small muted count">${vis.length} snack${vis.length===1?"":"s"}</p><div class="grid">${vis.map(card).join("")}</div></div></section>${footer()}`;}
-const footer=()=>`<footer class="foot"><div class="wrap fgrid"><div class="fbrand"><img src="img/logo.svg" alt="SnackLab"><p>Snack smart. Live better.</p></div>
+const footer=()=>`<footer class="foot"><div class="wrap fgrid"><div class="fbrand"><img src="img/logo.png" alt="SnackLab BD"><p>Snack smart. Live better.</p></div>
  <nav aria-label="Shop links"><h3>Shop</h3>${CATS.map(([k,l])=>`<a href="#${k==="all"?"shop":"shop-"+k}">${l}</a>`).join("")}</nav>
  <nav aria-label="SnackLab links"><h3>SnackLab</h3><a href="#subscription">Subscription</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
  <nav aria-label="Account links"><h3>Account</h3><a href="#profile">Profile</a><button class="flink" data-act="cart">Cart</button><button class="flink" data-act="proto">Prototype flows</button></nav></div>
@@ -554,10 +656,39 @@ function feature(p){ const q=S.cart[p.id]||0;
  return `<section class="feat" aria-labelledby="featT"><div class="wrap"><article class="featcard"><div class="fimg"><img src="${p.img}" alt="${esc(p.alt)}"></div>
   <div class="fcopy"><p class="eyebrow">New in the shop</p><h2 id="featT">${p.name}</h2><p class="muted">${DESC[p.id]} Made for the break.</p>
   <div class="fbuy"><div class="tr"><span class="price amt">${tk(p.price)}</span><span class="pack">${p.pack}</span></div><div class="slot">${q?stepper(p.id,q,p.name):`<button class="btn secondary" data-act="add" data-id="${p.id}" data-fid="add-${p.id}" aria-label="Add ${esc(p.name)}, ${p.pack}, to cart">${ic("plus")}Add</button>`}</div></div></div></article></div></section>`;}
-function card(p){ const q=S.cart[p.id]||0;
- return `<article class="card"><div class="img"><img src="${p.img}" alt="${esc(p.alt)}" loading="lazy"></div>
-  <div class="body"><div class="tr"><h3>${p.name}</h3><span class="pack">${p.pack}</span></div>
+function card(p){ const q=S.cart[p.id]||0, n=p.photos.length;
+ return `<article class="card"><a class="img" href="#product-${p.id}" tabindex="-1" aria-hidden="true"><img src="${p.img}" alt="" loading="lazy">${n>1?`<span class="nph">${ic("photos")}${n}</span>`:""}</a>
+  <div class="body"><div class="tr"><h3><a href="#product-${p.id}">${p.name}${n>1?`<span class="visually-hidden">, ${n} photos</span>`:""}</a></h3><span class="pack">${p.pack}</span></div>
   <div class="br"><span class="price amt">${tk(p.price)}</span><div class="slot">${q?stepper(p.id,q,p.name):`<button class="btn secondary" data-act="add" data-id="${p.id}" data-fid="add-${p.id}" aria-label="Add ${esc(p.name)}, ${p.pack}, to cart">${ic("plus")}Add</button>`}</div></div></div></article>`;}
+/* ---------- product page with photo gallery ---------- */
+const catName=p=>(CATS.find(c=>c[0]===p.cat)||CATS[0])[1];
+function product(){ const p=P.find(x=>x.id===S.pid), ph=p.photos, n=ph.length, i=Math.min(S.gi,n-1);
+ return `<section class="pd"><div class="wrap">
+ <nav class="crumbs" aria-label="Breadcrumb"><a href="#shop">Shop</a><span aria-hidden="true">/</span><a href="#shop-${p.cat}">${catName(p)}</a><span aria-hidden="true">/</span><span aria-current="page">${p.name}</span></nav>
+ <div class="cols">
+  <div class="gal" role="region" aria-roledescription="carousel" aria-label="${esc(p.name)} photos">
+   <div class="stage">
+    <div class="track" id="gtrack" tabindex="0" aria-label="${esc(p.name)}, photo ${i+1} of ${n}${n>1?". Use the arrow keys or swipe to see more":""}">${ph.map((g,k)=>`<figure class="slide" role="group" aria-roledescription="slide" aria-label="${k+1} of ${n}"><img src="${g.src}" alt="${esc(g.alt)}">${g.cap?`<figcaption>${esc(g.cap)}</figcaption>`:""}</figure>`).join("")}</div>
+    ${n>1?`<button class="nav prev" data-act="gprev" aria-label="Previous photo">${ic("back")}</button><button class="nav next" data-act="gnext" aria-label="Next photo">${ic("back")}</button><span class="ctr" aria-hidden="true">${i+1} / ${n}</span>`:""}
+   </div>
+   ${n>1?`<div class="thumbs" role="group" aria-label="Choose a photo">${ph.map((g,k)=>`<button data-act="gpick" data-i="${k}" aria-label="Photo ${k+1} of ${n}: ${esc(g.cap||g.alt)}" aria-current="${k===i}"><img src="${g.src}" alt=""></button>`).join("")}</div>`:""}
+  </div>
+  ${pbuy(p)}
+ </div></div></section>
+ <section class="more"><div class="wrap"><h2>More snacks</h2><div class="grid">${P.filter(x=>x.id!==p.id).map(card).join("")}</div></div></section>${footer()}`;}
+function pbuy(p){ const q=S.cart[p.id]||0, n=p.photos.length;
+ return `<div class="pbuy"><div class="eyebrow">${catName(p)}</div><h1>${p.name}</h1>
+  <div class="meta"><span class="price amt">${tk(p.price)}</span><span class="pack">${p.pack}</span></div>
+  <p class="desc">${DESC[p.id]}</p>
+  <div class="act">${q?stepper(p.id,q,p.name)+`<button class="btn tertiary" data-act="cart">View cart</button>`:`<button class="btn primary" data-act="add" data-id="${p.id}" data-fid="add-${p.id}" aria-label="Add ${esc(p.name)}, ${p.pack}, to cart">${ic("plus")}Add to cart</button>`}</div>
+  <ul class="notes"><li>${ic("truck")}Flat ${tk(DELIVERY)} delivery, any basket size</li><li>${ic("cash")}Cash on delivery or demo card</li><li>${ic("photos")}${n} photo${n===1?"":"s"} of what's in the pack</li></ul></div>`;}
+/* The track scrolls natively (swipe, trackpad); buttons, thumbnails and arrow keys move it one photo at a time. */
+function galUI(){ const t=$("#gtrack"); if(!t) return; const p=P.find(x=>x.id===S.pid), n=p.photos.length, i=S.gi;
+ const c=$(".gal .ctr"); if(c) c.textContent=`${i+1} / ${n}`;
+ document.querySelectorAll(".gal .thumbs button").forEach((b,k)=>b.setAttribute("aria-current",String(k===i)));
+ t.setAttribute("aria-label",`${p.name}, photo ${i+1} of ${n}${n>1?". Use the arrow keys or swipe to see more":""}`); }
+function galGo(i,smooth=true){ const t=$("#gtrack"); if(!t) return; const n=t.children.length; S.gi=(i+n)%n; t.scrollTo({left:S.gi*t.clientWidth,behavior:smooth?"smooth":"auto"}); galUI(); }
+function galInit(){ if(view==="product") galGo(S.gi,false); }
 /* ---------- summary ---------- */
 function summary(){ const L=lines(), n=count();
  return `<aside class="summary ${S.summaryOpen?"open":""}" aria-label="Order summary"><button class="toggle" data-act="sumtoggle" aria-expanded="${S.summaryOpen}">${ic("bag")}<span><b>${S.summaryOpen?"Hide":"Show"} order summary</b><span class="xs muted">${n} item${n===1?"":"s"}</span></span><span class="amt">${tk(total())}</span>${ic(S.summaryOpen?"up":"down")}</button>
@@ -649,7 +780,26 @@ function confirmation(){ const o=S.order, card=o.method==="card";
  <div class="msg"><div class="eyebrow" style="color:${card?"var(--green)":"var(--amber-ink)"}">Order ${o.ref} · ${card?"Paid":"Placed"}</div><h1 style="margin-top:8px">${card?"Demo payment successful":tk(o.total)+" due on delivery"}</h1>
  <p>Thanks, ${esc(o.addr.name.split(" ")[0])}. Your snacks are being packed. ${card?"This was a demo payment, so no real money was charged.":"Please keep "+tk(o.total)+" in cash ready for the rider."}</p></div>
  <div class="receipt"><div class="ref"><div><div class="eyebrow" style="color:var(--muted)">Order reference</div><b>${o.ref}</b></div><span class="xs muted">${o.date}</span></div>${receiptBody(o)}</div>
+ ${nutritionInOrder(o)}
  <button class="btn primary" data-act="continue">Continue shopping</button><p class="small muted">Your cart is now empty. This order is listed under <button class="linkbtn" data-act="toprofile" data-t="pf-orders">Orders in your profile</button> until you refresh.</p></div></div>`;}
+/* ---------- nutrition in your order ---------- */
+/* Built from S.order (saved at checkout), so it survives the cart being cleared. Two packs of one snack = one entry. */
+function nutritionInOrder(o){ const ids=[...new Set(o.lines.map(l=>l.id))]; if(!ids.length) return "";
+ return `<section class="nut" aria-labelledby="nutT"><h2 id="nutT">Nutrition in your order</h2>
+  <div class="nlist">${ids.map(id=>nutritionEntry(id,o.lines.find(l=>l.id===id).qty)).join("")}</div>
+  <p class="nfoot">General information, not medical advice. Values describe one serving, not the whole pack.</p></section>`;}
+function nutritionEntry(id,qty){ const p=P.find(x=>x.id===id), n=NUTRITION[id]||{}, v=perServing(n), have=NUTRIENTS.filter(([k])=>v[k]!=null);
+ const head=`<div class="nhead"><img src="${p.img}" alt=""><div><h3>${esc(p.name)}</h3><span class="npack">${p.pack} pack</span>${qty>1?`<span class="nqty">× ${qty} in this order</span>`:""}</div></div>`;
+ const allergen=n.allergen?`<p class="nallergen"><b>Allergens:</b> ${esc(n.allergen)} (from SnackLab's ingredient list)</p>`:"";
+ if(!have.length) return `<article class="nentry">${head}<p class="nsoon">Nutrition details for this product are coming soon.</p>${allergen}</article>`;
+ const fmt=(k,u)=>(u==="kcal"?v[k].toLocaleString("en-IN"):v[k].toFixed(1))+" "+u;
+ return `<article class="nentry">${head}
+  <div class="nper"><span class="nserv">Per ${n.serving} g serving</span>
+   <dl class="nnums">${have.map(([k,l,u,sh])=>`<div><dt>${sh?`<span class="nlong">${l}</span><span class="nshort" aria-hidden="true">${sh}</span>`:l}</dt><dd>${fmt(k,u)}</dd></div>`).join("")}</dl></div>
+  ${n.why?`<p><b>Why this snack?</b> ${esc(n.why)}</p>`:""}
+  ${n.tip?`<p><b>Portion tip:</b> ${esc(n.tip)}</p>`:""}
+  ${allergen}
+  <p class="nsrc">Source: ${n.perServing?"SnackLab pack label":`no SnackLab label yet, so values are for a similar food from <a href="${n.src.url}" target="_blank" rel="noopener">${esc(n.src.label)}</a>, scaled from 100 g to one ${n.serving} g serving (US FDA reference serving, 21 CFR 101.12)`}.</p></article>`;}
 /* ---------- profile ---------- */
 function profile(){
  const nav=[["pf-details","Personal details",null],["pf-addresses","Addresses",U.addresses.length],["pf-cards","Demo cards",U.cards.length],["pf-subs","Subscriptions",U.subs.length],["pf-orders","Orders",U.orders.length]];
@@ -729,7 +879,7 @@ function about(){
   <p class="lead">SnackLab packs nuts, granola, dried fruit and bars in plain kraft pouches, priced in taka with one flat delivery fee.</p><a class="btn primary" href="#shop">Shop snacks</a></div>
   <div class="photo"><img src="img/hero.jpg" alt="An open kraft snack box with almonds, cashews, granola and cranberries"></div></section>
  <section class="band"><div class="wrap narrow"><h2>Why SnackLab</h2><p>Snacking at a desk, on a commute or from a tiffin shouldn't mean guessing what's inside the packet. Every SnackLab product shows a close-up of the food itself, its pack size and its price, and the full cost — snacks plus a flat ${tk(DELIVERY)} delivery — is on screen before you order.</p></div></section>
- <section class="band warm"><div class="wrap"><h2>What goes in the pouch</h2><div class="grid">${P.map(p=>`<figure class="fig"><img src="${p.img}" alt="${esc(p.alt)}" loading="lazy"><figcaption><span class="tr"><b>${p.name}</b><span class="pack">${p.pack}</span></span><span>${DESC[p.id]}</span></figcaption></figure>`).join("")}</div></div></section>
+ <section class="band warm"><div class="wrap"><h2>What goes in the pouch</h2><div class="grid">${P.filter(p=>p.cat!=="boxes").map(p=>`<figure class="fig"><img src="${p.img}" alt="${esc(p.alt)}" loading="lazy"><figcaption><span class="tr"><b>${p.name}</b><span class="pack">${p.pack}</span></span><span>${DESC[p.id]}</span></figcaption></figure>`).join("")}</div></div></section>
  <section class="band"><div class="wrap"><h2>What we care about</h2><div class="values">
   <div>${ic("cc")}<b>Food you can see</b><p>Close-up photos of what's actually in each pack.</p></div>
   <div>${ic("cash")}<b>One clear price</b><p>Prices in taka and a flat ${tk(DELIVERY)} delivery fee, shown before you pay.</p></div>
@@ -790,11 +940,11 @@ function closeDD(){ const m=document.getElementById("shopMenu"); if(m&&!m.hidden
 let tt;
 function toast(msg,withCart){ const h=$("#toastHost"); h.innerHTML=`<div class="toast">${ic("cc")}<span>${esc(msg)}</span>${withCart?`<button class="btn tertiary m" data-act="cart">View cart</button>`:""}</div>`; clearTimeout(tt); tt=setTimeout(()=>h.innerHTML="",4000); }
 /* ---------- render ---------- */
-const VFN={home,shop,subscription,about,contact,profile,address,payment,review,confirmation};
-function render(){ header(); const html=VFN[view](); $("#app").innerHTML=html; renderOverlay(); }
-function rerenderMain(focusSel){ $("#app").innerHTML=VFN[view](); header(); if(focusSel){ const el=document.querySelector(focusSel); if(el) el.focus(); } }
+const VFN={home,shop,product,subscription,about,contact,profile,address,payment,review,confirmation};
+function render(){ header(); const html=VFN[view](); $("#app").innerHTML=html; galInit(); renderOverlay(); }
+function rerenderMain(focusSel){ $("#app").innerHTML=VFN[view](); galInit(); header(); if(focusSel){ const el=document.querySelector(focusSel); if(el) el.focus(); } }
 function keepFocus(fn){ const fid=document.activeElement&&document.activeElement.dataset.fid; fn(); if(fid){ const el=document.querySelector(`[data-fid="${fid}"]`); if(el) el.focus(); } }
-function setQty(id,q){ if(q<=0) delete S.cart[id]; else S.cart[id]=q; keepFocus(()=>{ header(); if(["home","shop","review"].includes(view)){ $("#app").innerHTML=VFN[view](); } renderOverlay(); });
+function setQty(id,q){ if(q<=0) delete S.cart[id]; else S.cart[id]=q; keepFocus(()=>{ header(); if(["home","shop","product","review"].includes(view)){ $("#app").innerHTML=VFN[view](); galInit(); } renderOverlay(); });
  if(!count()&&view==="review"){ closeOverlay(); go("home"); } }
 function cardFromDraft(d){ const digits=d.num.replace(/\s/g,""); return {id:nid("c"),brand:TESTCARDS[digits],last4:digits.slice(-4),exp:d.exp,name:d.name.trim()}; }
 function cardErrors(d){ const e={}; if(!TESTCARDS[d.num.replace(/\s/g,"")]) e.num="Use a test number: 4242 4242 4242 4242 or 5555 5555 5555 4444."; if(!d.name.trim()) e.name="Enter the name on the card.";
@@ -829,7 +979,10 @@ document.addEventListener("click",ev=>{ if(!ev.target.closest(".navdd")) closeDD
   case "subcancel": { const b=U.subs.find(y=>y.id===id); b.status="Cancelled"; rerenderMain("#pfsT"); toast(`${b.id} cancelled`); break; }
   case "topic": S.contact.topic=t.dataset.t; keepFocus(()=>$("#app").innerHTML=contact()); { const b=document.querySelector(`[data-act=topic][data-t="${t.dataset.t}"]`); if(b) b.focus(); } break;
   case "newmsg": S.contactSent=null; S.contact={name:U.details.name||"",reach:U.details.email||U.details.mobile||"",topic:"Order",msg:"",orderRef:""}; S.contactErr={}; rerenderMain("#q-name"); break;
-  case "add": S.cart[id]=1; setQty(id,1); toast(`${P.find(p=>p.id===id).name} added to your cart`,true); { const st=document.querySelector(`[data-fid="inc-${id}"]`); if(st) st.focus(); } break;
+  case "gprev": galGo(S.gi-1); break;
+ case "gnext": galGo(S.gi+1); break;
+ case "gpick": galGo(+t.dataset.i); break;
+ case "add": S.cart[id]=1; setQty(id,1); toast(`${P.find(p=>p.id===id).name} added to your cart`,true); { const st=document.querySelector(`[data-fid="inc-${id}"]`); if(st) st.focus(); } break;
   case "inc": setQty(id,Math.min(99,(S.cart[id]||0)+1)); break;
   case "dec": { const q=(S.cart[id]||0)-1; setQty(id,q); if(q<=0){ const b=document.querySelector(`[data-fid="add-${id}"]`); if(b) b.focus(); else { const c=$("#ov .iconbtn"); if(c) c.focus(); } } break; }
   case "remove": setQty(id,0); { const c=$("#ov .iconbtn"); if(c) c.focus(); } break;
@@ -919,7 +1072,9 @@ document.addEventListener("submit",ev=>{ ev.preventDefault();
   if(Object.keys(S.err).length){ $("#app").innerHTML=address(); const first=FIELDS.find(f=>S.err[f[0]])[0]; $("#errsum").scrollIntoView({block:"center"}); $("#f-"+first).focus({preventScroll:true}); return; }
   if(S.saveAddr){ const dup=U.addresses.find(a=>sameAddr(a,S.addr)); const a=dup||addAddressToProfile(S.addr,U.addresses.length?"Other":"Home",false); S.addrChoice=a.id; if(!dup) toast("Address saved to your profile for this visit"); } }
  if(S.fromReview){ S.fromReview=false; go("review"); } else go("payment"); });
-document.addEventListener("keydown",ev=>{ if(!S.overlay) { if(ev.key==="Escape"){ $("#proto").classList.remove("open"); if(closeDD()){ const b=document.querySelector("[data-act=shopmenu]"); if(b) b.focus(); } } return; }
+let galT; document.addEventListener("scroll",ev=>{ const t=ev.target; if(!t||t.id!=="gtrack") return; clearTimeout(galT); galT=setTimeout(()=>{ const i=Math.round(t.scrollLeft/t.clientWidth); if(i!==S.gi){ S.gi=i; galUI(); } },90); },true);
+document.addEventListener("keydown",ev=>{ if(!S.overlay&&ev.target.id==="gtrack"&&(ev.key==="ArrowLeft"||ev.key==="ArrowRight")){ ev.preventDefault(); galGo(S.gi+(ev.key==="ArrowRight"?1:-1)); return; }
+ if(!S.overlay) { if(ev.key==="Escape"){ $("#proto").classList.remove("open"); if(closeDD()){ const b=document.querySelector("[data-act=shopmenu]"); if(b) b.focus(); } } return; }
  if(ev.key==="Escape"){ ev.preventDefault(); closeOverlay(); return; }
  if(ev.key==="Tab"){ const f=[...$("#ov").querySelectorAll("button:not([disabled]),input:not([disabled]),textarea")].filter(x=>!x.classList.contains("scrim")); if(!f.length) return; const a=f[0],z=f[f.length-1];
   if(ev.shiftKey&&document.activeElement===a){ev.preventDefault();z.focus();} else if(!ev.shiftKey&&document.activeElement===z){ev.preventDefault();a.focus();} }});

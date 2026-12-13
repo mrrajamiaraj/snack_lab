@@ -14,15 +14,16 @@ A clickable prototype of SnackLab, a Bangladeshi snack store, from the shop shel
 | Path | What it is |
 | --- | --- |
 | `index.html` | The whole prototype: markup, styles and script in one file, no build step |
-| `img/` | Product and hero photography, logo and mark (SVG) |
+| `img/` | Product and hero photography. `logo.png` is the SnackLab BD badge (header and footer), `mark.png` is the box from it (phone checkout header) and `favicon.png` is the tab icon. The `snack-box-*.jpg` photos are cropped from a phone screenshot, so they are low resolution: replace them with the original files when available. The extra gallery shots (`*-close.jpg`, `*-box.jpg`, `nutri-bar-top.jpg`, `nutri-bar-edge.jpg`, `pouch.jpg`) are crops of the product photos and the hero box photo |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
 ## Site sections
 
 The top bar links every section; on phones it opens as a slide-out menu.
 
-- **Home** — hero, a Honey Nuts feature (new in the shop), shop-by-category tiles, the other four snacks, a subscribe-and-save panel and delivery/payment notes.
-- **Shop** (dropdown: All snacks, Nuts & seeds, Granola, Dried fruit, Bars) — the full catalogue with category filters and price sorting. Each category has its own link, e.g. `#shop-granola`.
+- **Home** — hero, a Honey Nuts feature (new in the shop), shop-by-category tiles, the rest of the products, a subscribe-and-save panel and delivery/payment notes.
+- **Shop** (dropdown: All snacks, Nuts & seeds, Granola, Dried fruit, Bars, Snack boxes) — the full catalogue with category filters and price sorting. Each category has its own link, e.g. `#shop-granola`.
+- **Product pages** (`#product-honey`, `#product-nuts`, `#product-granola`, `#product-cran`, `#product-bar`, `#product-boxS`, `#product-boxM`, `#product-boxL`) — open from any card's photo or name. Each has a photo gallery: arrows, thumbnails, arrow keys, or swipe on phones. Cards show how many photos a product has. Add or remove photos in the `GALLERY` list in `index.html`.
 - **Subscription** — build a box, choose every week / 2 weeks / month, pick a first delivery date, address and payment, and see the per-delivery price (10% subscriber saving is sample pricing). Started subscriptions can be skipped, paused, resumed or cancelled from Profile.
 - **About** — brand story, what's in each pouch and what SnackLab cares about (sample copy).
 - **Contact** — a validated message form with topics, sample contact details and quick answers. Nothing is sent.
@@ -39,12 +40,22 @@ Open **Profile** in the header to try account features without an account:
 
 Nothing is stored: no cookies, no localStorage, no server. Refreshing the page clears the cart, profile, subscriptions, orders and messages.
 
+## Nutrition in your order (order confirmation)
+
+After an order is placed, by cash on delivery or demo card, the confirmation page shows **Nutrition in your order** directly below the receipt. There is one entry per product bought. Two packs of one snack still give one entry, and figures are always per serving. Each entry shows the pack size (as a separate pill), the serving size, and protein, fibre, carbohydrates, fat and energy. It also gives a "Why this snack?" line, a "Portion tip", an allergen note and a source line. The section is built from the saved order, so it still works after checkout empties the cart.
+
+- Data lives in `NUTRITION` in `index.html`, one entry per product id. Use `perServing` for values from a real pack label, or `per100` for a reference food, which gets scaled to `serving` grams. Only the values given are shown. A product with none shows "Nutrition details for this product are coming soon." To add a new product (for example dates), add it to `P` and give it a `NUTRITION` entry.
+- SnackLab packs have no printed nutrition label yet. Mixed Nuts and Dried Cranberries therefore use USDA FoodData Central reference foods (#170588 and #171723), quoted per 100 g and scaled to US FDA reference servings (21 CFR 101.12: nuts 30 g, dried fruit 40 g). The source line says so. Swap in the label values when labels exist.
+- Honey Granola, Nutri Bar and the three Snack Boxes show "coming soon": no reference food matches them closely enough, and the boxes' contents are not confirmed yet.
+- Allergen notes come from each product's listed ingredients. Check them against the real pack labels.
+- Nothing is labelled "Doctor's recommendation", because no doctor has reviewed the text.
+
 ## Behaviour worth knowing
 
 - Cart math: subtotal = Σ quantity × price, flat ৳60 delivery, total = subtotal + delivery. Quantities cap at 99.
 - Address fields validate on blur once filled and all together on Continue; the error summary lists what needs attention.
 - The cart clears only when an order is placed.
-- Pages are addressable by hash: `#home`, `#shop`, `#shop-nuts`, `#subscription`, `#about`, `#contact`, `#profile`, `#address`, `#payment`, `#review`, `#confirmation`.
+- Pages are addressable by hash: `#home`, `#shop`, `#shop-nuts`, `#product-nuts`, `#subscription`, `#about`, `#contact`, `#profile`, `#address`, `#payment`, `#review`, `#confirmation`.
 
 ## Demo only
 
